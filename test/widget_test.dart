@@ -8,10 +8,12 @@ void main() {
   ) async {
     await tester.pumpWidget(const RaizMixtecaApp());
 
-    expect(find.text('RaízMixteca'), findsNWidgets(2));
+    expect(find.text('RaízMixteca'), findsOneWidget);
+
+    expect(find.text('Del origen a tus manos'), findsNWidgets(2));
 
     expect(
-      find.text('Productos artesanales y trazabilidad de la región Mixteca'),
+      find.text('Buscar productos de la Mixteca...'),
       findsOneWidget,
     );
   });

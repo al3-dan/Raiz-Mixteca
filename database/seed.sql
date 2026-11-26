@@ -1,5 +1,6 @@
 PRAGMA foreign_keys = ON;
 
+-- Datos de demostración usados por la aplicación para mostrar la trazabilidad.
 INSERT INTO productores (
     nombre,
     apellidos,
@@ -14,65 +15,43 @@ INSERT INTO productores (
     fecha_registro
 )
 VALUES (
-    'Juan',
-    'Pérez López',
-    'San Miguel',
-    'Municipio de prueba',
+    'Felix',
+    'García',
+    'Tlaxiaco',
+    'Tlaxiaco',
     '5551234567',
-    'juan@example.com',
-    'Productor local de miel.',
+    'felix@example.com',
+    'Productor regional de la Mixteca.',
     1,
     1,
     1,
     '2026-09-26'
 );
 
-INSERT INTO productos (
-    productor_id,
-    nombre,
-    tipo,
-    descripcion
-)
+INSERT INTO productos (productor_id, nombre, tipo, descripcion)
 VALUES (
     1,
-    'Miel artesanal',
+    'Mezcal artesanal de agave',
+    'Mezcal',
+    'Mezcal elaborado artesanalmente a partir de agave de la región siguiendo técnicas tradicionales.'
+);
+
+INSERT INTO productos (productor_id, nombre, tipo, descripcion)
+VALUES (
+    1,
+    'Miel de abeja',
     'Miel',
-    'Miel producida localmente.'
+    'Miel artesanal producida por familia de la mixteca mediante prácticas tradicionales.'
 );
 
-INSERT INTO lotes (
-    producto_id,
-    codigo_lote,
-    fecha_produccion,
-    descripcion
-)
-VALUES (
-    1,
-    'LOT-000001',
-    '2026-09-25',
-    'Lote de prueba.'
-);
+INSERT INTO lotes (producto_id, codigo_lote, fecha_produccion, descripcion)
+VALUES (1, 'LOT-000001', '2026-09-20', 'lote de mezcal');
 
-INSERT INTO procesos (
-    lote_id,
-    descripcion,
-    etapas,
-    observaciones
-)
-VALUES (
-    1,
-    'Proceso artesanal de producción.',
-    'Recolección, extracción y envasado.',
-    'Registro utilizado para pruebas.'
-);
+INSERT INTO lotes (producto_id, codigo_lote, fecha_produccion, descripcion)
+VALUES (2, 'LOT-000002', '2026-09-22', 'lote de miel');
 
-INSERT INTO fotografias (
-    lote_id,
-    ruta,
-    descripcion
-)
-VALUES (
-    1,
-    'images/lote_000001.jpg',
-    'Fotografía de prueba.'
-);
+INSERT INTO procesos (lote_id, descripcion, etapas, observaciones)
+VALUES (1, 'Proceso de mezcal', 'Cosecha, cocción y destilación', 'Ninguna');
+
+INSERT INTO procesos (lote_id, descripcion, etapas, observaciones)
+VALUES (2, 'Proceso de miel', 'Origen, cosecha y envasado', 'Ninguna');

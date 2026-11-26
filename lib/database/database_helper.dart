@@ -23,9 +23,14 @@ class DatabaseHelper {
 
     return await openDatabase(
       path,
-      version: 1,
+      version: 2,
       onConfigure: (db) async {
         await db.execute('PRAGMA foreign_keys = ON');
+      },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          await _seedDemoData(db);
+        }
       },
       onCreate: (db, version) async {
         await db.execute('''
@@ -110,7 +115,74 @@ class DatabaseHelper {
           CREATE INDEX idx_fotografias_lote
           ON fotografias(lote_id)
         ''');
+
+        await _seedDemoData(db);
       },
     );
+  }
+
+  Future<void> _seedDemoData(Database db) async {
+    final productores = await db.query('productores', limit: 1);
+    if (productores.isNotEmpty) {
+      return;
+    }
+
+    final productorId = await db.insert('productores', {
+      'nombre': 'Felix',
+      'apellidos': 'García',
+      'comunidad': 'Tlaxiaco',
+      'municipio': 'Tlaxiaco',
+      'telefono': '5551234567',
+      'correo': 'felix@example.com',
+      'descripcion': 'Productor regional de la Mixteca.',
+      'mostrar_nombre': 1,
+      'mostrar_comunidad': 1,
+      'mostrar_contacto': 1,
+      'fecha_registro': '2026-09-26',
+    });
+
+    final mezcalId = await db.insert('productos', {
+      'productor_id': productorId,
+      'nombre': 'Mezcal artesanal de agave',
+      'tipo': 'Mezcal',
+      'descripcion':
+          'Mezcal elaborado artesanalmente a partir de agave de la región siguiendo técnicas tradicionales.',
+    });
+
+    final mielId = await db.insert('productos', {
+      'productor_id': productorId,
+      'nombre': 'Miel de abeja',
+      'tipo': 'Miel',
+      'descripcion':
+          'Miel artesanal producida por familia de la mixteca mediante prácticas tradicionales.',
+    });
+
+    final mezcalLoteId = await db.insert('lotes', {
+      'producto_id': mezcalId,
+      'codigo_lote': 'LOT-000001',
+      'fecha_produccion': '2026-09-20',
+      'descripcion': 'lote de mezcal',
+    });
+
+    final mielLoteId = await db.insert('lotes', {
+      'producto_id': mielId,
+      'codigo_lote': 'LOT-000002',
+      'fecha_produccion': '2026-09-22',
+      'descripcion': 'lote de miel',
+    });
+
+    await db.insert('procesos', {
+      'lote_id': mezcalLoteId,
+      'descripcion': 'Proceso de mezcal',
+      'etapas': 'Cosecha, cocción y destilación',
+      'observaciones': 'Ninguna',
+    });
+
+    await db.insert('procesos', {
+      'lote_id': mielLoteId,
+      'descripcion': 'Proceso de miel',
+      'etapas': 'Origen, cosecha y envasado',
+      'observaciones': 'Ninguna',
+    });
   }
 }
